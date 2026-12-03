@@ -18,7 +18,7 @@ test "$(git -C "$root" rev-parse HEAD)" = "$source"
 test "$(gh api "repos/$repo/git/ref/heads/main" --jq .object.sha)" = "$source"
 test -z "$(git -C "$root" status --porcelain --untracked-files=no)"
 gh run download "$run" -R "$repo" -n xcframeworks -D "$scratch/archives"
-python3 "$root/scripts/verify-xcframeworks.py" "$scratch/archives"
+python3 "$root/scripts/verify-xcframeworks.py" "$scratch/archives" "$version"
 git -C "$root" worktree add --detach "$scratch/tag" "$source"
 python3 - "$scratch/tag/Package.swift" "$scratch/archives" "$version" <<'PY'
 from pathlib import Path

@@ -20,7 +20,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(gh release view "$PVLOGGING_TEST_VERSION" --json isDraft --jq .isDraft)" = false
           gh release download "$PVLOGGING_TEST_VERSION" -D dist
-          python3 scripts/verify-xcframeworks.py dist
+          python3 scripts/verify-xcframeworks.py dist "$PVLOGGING_TEST_VERSION"
           xcrun swift package dump-package > "$RUNNER_TEMP/manifest.json"
           python3 - "$RUNNER_TEMP/manifest.json" <<'PY'
           import hashlib, json, os, pathlib, sys

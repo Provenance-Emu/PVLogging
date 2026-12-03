@@ -21,6 +21,8 @@ def uuids(path):
     return set(re.findall(r"UUID: ([\w-]+) \(([^)]+)\)", output))
 
 
+expected_version = sys.argv[2] if len(sys.argv) > 2 else None
+first_versions = None
 for variant in ("Dynamic", "Static"):
     name = "PVLogging" + variant
     archive = artifacts / (name + ".xcframework.zip")
@@ -39,6 +41,20 @@ for variant in ("Dynamic", "Static"):
             assert (framework / "Headers/PVLoggingObjC.h").is_file()
             assert (framework / "Headers/PVLogging-Swift.h").is_file()
             resources = framework / "Resources" if (framework / "Resources").is_dir() else framework
+            info = plistlib.loads((resources / "Info.plist").read_bytes())
+            short = info.get("CFBundleShortVersionString")
+            build = info.get("CFBundleVersion")
+            location = f"{name}/{lib['LibraryIdentifier']}/PVLogging.framework"
+            if not isinstance(short, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", short):
+                raise ValueError(f"{location}: invalid CFBundleShortVersionString {short!r}")
+            if not isinstance(build, str) or not re.fullmatch(r"[1-9][0-9]*(?:\.[0-9]+){0,2}", build):
+                raise ValueError(f"{location}: invalid CFBundleVersion {build!r}")
+            if expected_version is not None and short != expected_version:
+                raise ValueError(f"{location}: expected release {expected_version}, found {short}")
+            if first_versions is None:
+                first_versions = (short, build)
+            elif first_versions != (short, build):
+                raise ValueError(f"{location}: {(short, build)} differs from {first_versions}")
             assert (resources / "LICENSE.md").read_bytes() == license_bytes
             assert (resources / "PrivacyInfo.xcprivacy").is_file()
             arches = subprocess.check_output(["lipo", "-archs", binary], text=True).split()
@@ -51,5 +67,5 @@ for variant in ("Dynamic", "Static"):
                 assert "Logging.framework/Logging" not in links
             else:
                 assert "ar archive" in subprocess.check_output(["file", "-L", binary], text=True)
-            print(name, lib["LibraryIdentifier"], *arches)
+            print(name, lib["LibraryIdentifier"], *arches, f"version {short} build {build}")
     print(name, checksum)
