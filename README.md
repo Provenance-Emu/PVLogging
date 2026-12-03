@@ -4,6 +4,8 @@ PVLogging provides Swift logging functions, structured channels, signposts, log 
 
 Add the Swift package at `https://github.com/Provenance-Emu/PVLogging.git`. On Apple platforms the version tag supplies prebuilt XCFrameworks. Select one linkage per executable. The default `PVLogging`, `PVLogging-Dynamic` and `PVLoggingObjC` products use the same dynamic framework. `PVLogging-Static` links the archive into the consumer. Each product exposes the original Swift and Objective-C module names and the transitive Apple swift-log dependency.
 
+Downstream Apple frameworks that need PVLogging alone can select `PVLoggingCore` and still write `import PVLogging`. This product omits the transitive Logging product so the final app can link swift-log once. Linux uses swift-log as the implementation backend.
+
 Swift callers can import PVLogging and call ILOG, WLOG, ELOG, DLOG or VLOG. Objective-C and Objective-C++ callers can use `@import PVLoggingObjC;` or `#import <PVLogging/PVLogging.h>`. The Objective-C switches in PVLoggingObjC.h control which macro arguments are evaluated. Define them on the consuming target when using Clang modules.
 
 In a prebuilt Swift client DLOG and VLOG use the caller's Swift assertion configuration. Standard Debug builds evaluate enabled messages and standard Release builds skip them. For a custom build where the DEBUG compilation condition intentionally differs from the assertion configuration, use the source package with `PV_BUILD_FROM_SOURCE=1` to select using DEBUG. PVUnifiedLog.emitPublic takes a caller-owned OSLog and severity for preformatted text intended for public display. Use typed OSLog interpolation for messages with private fields.

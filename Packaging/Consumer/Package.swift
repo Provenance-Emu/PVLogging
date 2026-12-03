@@ -10,7 +10,10 @@ if let version = environment["PVLOGGING_TEST_VERSION"] {
     dependency = .package(path: environment["PVLOGGING_TEST_PACKAGE"]!)
 }
 let product = Target.Dependency.product(name: environment["PVLOGGING_TEST_PRODUCT"] ?? "PVLogging", package: "PVLogging")
-let package = Package(name: "LogClient", platforms: [.macOS(.v14)], dependencies: [dependency], targets: [
+let core = Target.Dependency.product(name: "PVLoggingCore", package: "PVLogging")
+let package = Package(name: "LogClient", platforms: [.macOS(.v14)], products: [.library(name: "FrameworkClient", type: .dynamic, targets: ["FrameworkClient"])],
+    dependencies: [dependency], targets: [
+    .target(name: "FrameworkClient", dependencies: [core]),
     .target(name: "ObjCProbe", dependencies: [product], cxxSettings: [
         .unsafeFlags(["-fmodules", "-fcxx-modules"]),
         .define("LOGGING_LEVEL_DEBUG", to: "1", .when(configuration: .debug)),

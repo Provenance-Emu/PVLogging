@@ -26,7 +26,7 @@ cd "$scratch/client"
 for product in PVLogging PVLogging-Static PVLogging-Dynamic PVLoggingObjC; do
     export PVLOGGING_TEST_PRODUCT="$product"
     for config in debug release; do
-        xcrun swift build -c "$config"
+        xcrun swift build -c "$config" --product LogClient
         bin=$(xcrun swift build -c "$config" --show-bin-path)
         deps=$(otool -L "$bin/LogClient")
         if [[ $product == PVLogging-Static ]]; then
@@ -37,3 +37,16 @@ for product in PVLogging PVLogging-Static PVLogging-Dynamic PVLoggingObjC; do
         DYLD_FRAMEWORK_PATH="$bin" "$bin/LogClient"
     done
 done
+
+# A downstream dynamic framework must link PVLogging without defining swift-log itself.
+xcrun swift build -c release --product FrameworkClient
+bin=$(xcrun swift build -c release --show-bin-path)
+image="$bin/libFrameworkClient.dylib"
+links=$(otool -L "$image")
+grep -q '@rpath/PVLogging.framework' <<<"$links"
+symbols=$(nm -gU "$image")
+if grep -Fq '$s7Logging' <<<"$symbols"; then
+    echo "The core-only client defined swift-log symbols" >&2
+    exit 1
+fi
+PVLOGGING_FRAMEWORK_CLIENT="$image" DYLD_FRAMEWORK_PATH="$bin" "$bin/LogClient"

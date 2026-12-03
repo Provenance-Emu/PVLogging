@@ -1,3 +1,4 @@
+import Darwin
 import Foundation
 import Logging
 import ObjCProbe
@@ -24,3 +25,12 @@ precondition(evaluations == 0 && objcCount == 1)
 precondition(entries.map(\.level) == [.info])
 #endif
 print("Passed with", evaluations, "Swift and", objcCount, "Objective-C message evaluations")
+
+if let path = ProcessInfo.processInfo.environment["PVLOGGING_FRAMEWORK_CLIENT"] {
+    guard let image = dlopen(path, RTLD_NOW),
+          let symbol = dlsym(image, "probeFrameworkLogging") else {
+        fatalError("Could not load the core-only framework client")
+    }
+    unsafeBitCast(symbol, to: (@convention(c) () -> Void).self)()
+    precondition(PVLogPublisher.shared.getRecentLogs().last?.message == "framework-client")
+}

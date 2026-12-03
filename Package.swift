@@ -6,18 +6,25 @@ import Foundation
 // The release tag records the checksums of the public archives. Branches build from source.
 let binaryRelease: (version: String, checksums: [String: String])? = nil
 
+let swiftLog: Target.Dependency = .product(name: "Logging", package: "swift-log")
+let swiftLogTarget = Target.target(name: "PVLoggingDependencies", dependencies: [swiftLog],
+                                   path: "Packaging/SwiftLogDependency")
+
 #if os(Linux)
+let coreDependencies: [Target.Dependency] = [swiftLog]
 let loggingProductTargets: [String] = ["PVLogging"]
 let extraProducts: [Product] = []
 let extraTargets: [Target] = []
 #else
-let loggingProductTargets: [String] = ["PVLogging", "PVLoggingObjC"]
+let coreDependencies: [Target.Dependency] = []
+let loggingProductTargets = ["PVLogging", "PVLoggingObjC", "PVLoggingDependencies"]
 let extraProducts: [Product] = [
     .library(
         name: "PVLoggingObjC",
-        targets: ["PVLogging", "PVLoggingObjC"]),
+        targets: loggingProductTargets),
 ]
 let extraTargets: [Target] = [
+    swiftLogTarget,
     .target(
         name: "PVLoggingObjC",
         dependencies: [
@@ -39,7 +46,9 @@ let useBinaries = binaryRelease != nil && ProcessInfo.processInfo.environment["P
 let binaryProducts: [Product] = [
     ("PVLogging", "PVLoggingDynamic"), ("PVLogging-Dynamic", "PVLoggingDynamic"),
     ("PVLoggingObjC", "PVLoggingDynamic"), ("PVLogging-Static", "PVLoggingStatic")
-].map { .library(name: $0.0, targets: [$0.1, "PVLoggingObjC", "PVLoggingDependencies"]) }
+].map { .library(name: $0.0, targets: [$0.1, "PVLoggingObjC", "PVLoggingDependencies"]) } + [
+    .library(name: "PVLoggingCore", targets: ["PVLoggingDynamic"])
+]
 
 let binaryTargets: [Target] = binaryRelease.map { release in
     release.checksums.sorted { $0.key < $1.key }.map { name, checksum in
@@ -48,8 +57,7 @@ let binaryTargets: [Target] = binaryRelease.map { release in
                       checksum: checksum)
     } + [
         .target(name: "PVLoggingObjC", path: "Packaging/ObjCModule", publicHeadersPath: "include"),
-        .target(name: "PVLoggingDependencies", dependencies: [.product(name: "Logging", package: "swift-log")],
-                path: "Packaging/SwiftLogDependency")
+        swiftLogTarget
     ]
 } ?? []
 
@@ -64,6 +72,7 @@ let package = Package(
         .visionOS(.v1)
     ],
     products: useBinaries ? binaryProducts : [
+        .library(name: "PVLoggingCore", targets: ["PVLogging"]),
         .library(
             name: "PVLogging",
             targets: loggingProductTargets),
@@ -82,9 +91,7 @@ let package = Package(
     targets: useBinaries ? binaryTargets : [
         .target(
             name: "PVLogging",
-            dependencies: [
-                .product(name: "Logging", package: "swift-log"),
-            ],
+            dependencies: coreDependencies,
             resources: [.copy("PrivacyInfo.xcprivacy")]
         ),
 
