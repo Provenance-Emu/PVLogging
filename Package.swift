@@ -4,7 +4,10 @@ import PackageDescription
 import Foundation
 
 // The release tag records the checksums of the public archives. Branches build from source.
-let binaryRelease: (version: String, checksums: [String: String])? = nil
+let binaryRelease: (version: String, checksums: [String: String])? = ("1.0.0", [
+    "PVLoggingDynamic": "fd39f798094299988bb2c6600a8a4f222e07efe134b49aa9f78417d0fe48f56c",
+    "PVLoggingStatic": "936e06b5308fa8cf32f4f00f6095d0a511c9fbb47f3e5634391a06fb6fd793bd"
+])
 
 let swiftLog: Target.Dependency = .product(name: "Logging", package: "swift-log")
 let swiftLogTarget = Target.target(name: "PVLoggingDependencies", dependencies: [swiftLog],
