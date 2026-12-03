@@ -17,10 +17,6 @@ source=$(jq -er 'select(.event=="push" and .head_branch=="main" and .conclusion=
 test "$(git -C "$root" rev-parse HEAD)" = "$source"
 test "$(gh api "repos/$repo/git/ref/heads/main" --jq .object.sha)" = "$source"
 test -z "$(git -C "$root" status --porcelain --untracked-files=no)"
-if [[ -n "$(git ls-remote "https://github.com/$repo.git" "refs/tags/$version")" ]]; then
-    echo "The tag $version already exists. Inspect its release before retrying." >&2
-    exit 1
-fi
 gh run download "$run" -R "$repo" -n xcframeworks -D "$scratch/archives"
 python3 "$root/scripts/verify-xcframeworks.py" "$scratch/archives"
 git -C "$root" worktree add --detach "$scratch/tag" "$source"
@@ -42,12 +38,28 @@ manifest.write_text(source.replace(key+'nil', key+'("'+version+'", [\n'+',\n'.jo
 PY
 xcrun swift package --package-path "$scratch/tag" dump-package >/dev/null
 git -C "$scratch/tag" add Package.swift
-git -C "$scratch/tag" commit -m "Release PVLogging $version with verified XCFrameworks"
-tag_commit=$(git -C "$scratch/tag" rev-parse HEAD)
-git -C "$scratch/tag" push "https://github.com/$repo.git" "$tag_commit:refs/tags/$version"
+remote="https://github.com/$repo.git"
+ref="refs/tags/$version"
+existing=$(git ls-remote --refs "$remote" "$ref")
+if [[ -n "$existing" ]]; then
+    git -C "$scratch/tag" fetch --no-tags "$remote" "$ref"
+    # Resume only the exact release tree, directly descended from the verified source.
+    test "$(git -C "$scratch/tag" show -s --format=%P FETCH_HEAD)" = "$source"
+    test "$(git -C "$scratch/tag" rev-parse 'FETCH_HEAD^{tree}')" = "$(git -C "$scratch/tag" write-tree)"
+else
+    git -C "$scratch/tag" commit -m "Release PVLogging $version with verified XCFrameworks"
+    git -C "$scratch/tag" push "$remote" "HEAD:$ref"
+fi
 if [[ -n ${3:-} ]]; then notes=(--notes-file "$3"); else notes=(--generate-notes); fi
-gh release create "$version" "$scratch"/archives/*.zip "$scratch"/archives/*.sha256 -R "$repo" \
-    --verify-tag --draft --title "PVLogging $version" "${notes[@]}"
+# Listing includes authenticated drafts and propagates API errors before any mutation.
+release=$(gh api --paginate "repos/$repo/releases?per_page=100" | jq -sr --arg v "$version"     'add | map(select(.tag_name==$v)) | if length==0 then "missing" elif length==1 then (if .[0].draft then "draft" else "public" end) else error("ambiguous release") end')
+if [[ "$release" = missing ]]; then
+    gh release create "$version" -R "$repo" --verify-tag --draft --title "PVLogging $version" "${notes[@]}"
+    release=draft
+fi
+if [[ "$release" = draft ]]; then
+    gh release upload "$version" "$scratch"/archives/*.zip "$scratch"/archives/*.sha256 -R "$repo" --clobber
+fi
 gh release view "$version" -R "$repo" --json assets > "$scratch/assets.json"
 python3 - "$scratch/assets.json" "$scratch/archives" <<'PY'
 from pathlib import Path
@@ -59,5 +71,5 @@ for asset in assets:
     data=files[asset['name']].read_bytes()
     assert asset['size']==len(data) and asset['digest']=='sha256:'+hashlib.sha256(data).hexdigest()
 PY
-gh release edit "$version" -R "$repo" --draft=false --latest
+if [[ "$release" = draft ]]; then gh release edit "$version" -R "$repo" --draft=false --latest; fi
 gh workflow run verify-release.yml -R "$repo" --ref "$version"
