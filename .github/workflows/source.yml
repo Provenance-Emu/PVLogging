@@ -1,0 +1,28 @@
+name: Source package
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    container: swift:6.2
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+      - run: swift build -c release --product PVLogging-Static
+      - run: swift build -c release --product PVLogging-Dynamic
+  macos:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcrun swift test
+  archives:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/build-xcframeworks.sh dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xcframeworks
+          path: dist/
+          if-no-files-found: error

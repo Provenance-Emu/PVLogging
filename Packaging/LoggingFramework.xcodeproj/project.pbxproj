@@ -1,0 +1,494 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03447009451BF37B106FF6E3 /* LogExportHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC73261F25730875B1AB27DF /* LogExportHeader.swift */; };
+		093007DAF385858F73ED2DFC /* LockedState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 869BF7C489691832FA7CF1B1 /* LockedState.swift */; };
+		201E1DB1CC4AFFEE5EAC2BF9 /* PVLoggingEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8CAC9B062F536BB9F02B4FE /* PVLoggingEntity.swift */; };
+		35B592D67B16EC1960CF79DA /* LICENSE.md in Resources */ = {isa = PBXBuildFile; fileRef = CB741CB97BBAB9B43A7133C4 /* LICENSE.md */; };
+		402908F0576C3B5A148EF447 /* LogExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BFCC11C91EF7FDAD8544F05 /* LogExportService.swift */; };
+		57AB3FAA84FC15C1DC4A72D2 /* PVSignpost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6330EBEF19D08525C71E1F43 /* PVSignpost.swift */; };
+		5EB18620491D3E0EEAD62835 /* PVLogFileManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD17B730668AAC2F5860D5CA /* PVLogFileManager.swift */; };
+		6BEF218DBE1D391A8522C2D0 /* PVLoggingEventProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA30EEA9D549472CFF7FF8C9 /* PVLoggingEventProtocol.swift */; };
+		6C3775E22DB088FBED40C423 /* PVLogFunctionsExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F887CF7B8A83EABAB4E5A8C /* PVLogFunctionsExtension.swift */; };
+		7A31CD3158ED7DB3FFEB7959 /* PVLogLevel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68A7F81DAC3EE903C563DB16 /* PVLogLevel.swift */; };
+		88B231080832EF9983BEFF5F /* LogExportOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD3CEFD3CF76F2B93BECC82A /* LogExportOptions.swift */; };
+		8C1BD3E7C1AD7836BA515D95 /* PVLogChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6135A2FDB371132EA7DD044D /* PVLogChannel.swift */; };
+		906FD2456B01A182B77E742F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 03A4143AD9CCB205759615A0 /* PrivacyInfo.xcprivacy */; };
+		991582EA5A17A7872C76EBA7 /* PVLaunchProfiler.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB35A8105A27B372A4A003E8 /* PVLaunchProfiler.swift */; };
+		9DBB4DC4D5D542DEDD94FB46 /* PVLogEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 239169F070E5783B1A253353 /* PVLogEntry.swift */; };
+		A40FABE882C67BAEE4044F1A /* PVLogging.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1A52ED11F579DE48B614653 /* PVLogging.swift */; };
+		ADFD30BC69507CD8C0000ABB /* PVLoggingObjC.h in Headers */ = {isa = PBXBuildFile; fileRef = 0062DFA541DED5BDF115030F /* PVLoggingObjC.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		C8FC56D10F7FF3B12F0D61B9 /* LevelString.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55163DF7333475F248D30F6 /* LevelString.swift */; };
+		CB5FE7A7DD39B39C5472588A /* PVLogging.h in Headers */ = {isa = PBXBuildFile; fileRef = 3DC7D5631EC245FC840C4EC1 /* PVLogging.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		E9514BE320321A6A0971CFF6 /* IncomingLogFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = F24E0CF81E305E0FC5310A07 /* IncomingLogFile.swift */; };
+		E98B8EE4E77E735754761ECA /* PVLoggingObjC.m in Sources */ = {isa = PBXBuildFile; fileRef = F19963A1A451D5415306B9D6 /* PVLoggingObjC.m */; };
+		E994B9190F7D9448309DE6BB /* PVUnifiedLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02E0D081CAC6F2798A08BE0D /* PVUnifiedLog.swift */; };
+		F6E172F82180764951AF93CF /* PVLogFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93A433E22D5A3A1FBC933FCA /* PVLogFunctions.swift */; };
+		F8D27D4C2B510C9901F6B109 /* LogExportSources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11DDC9641004645698A08EED /* LogExportSources.swift */; };
+		F93B8294EA3C05A737B4388A /* LogFileParsing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B55FD86F6912C4D77D5897 /* LogFileParsing.swift */; };
+		FBBF6DB180ADD0F0598AF8B3 /* PVLogPublisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFA9CC7073A73CC836D8A4E5 /* PVLogPublisher.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0062DFA541DED5BDF115030F /* PVLoggingObjC.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PVLoggingObjC.h; sourceTree = "<group>"; };
+		02E0D081CAC6F2798A08BE0D /* PVUnifiedLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PVUnifiedLog.swift; sourceTree = "<group>"; };
+		03A4143AD9CCB205759615A0 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		0BFCC11C91EF7FDAD8544F05 /* LogExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogExportService.swift; sourceTree = "<group>"; };
+		11DDC9641004645698A08EED /* LogExportSources.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogExportSources.swift; sourceTree = "<group>"; };
+		239169F070E5783B1A253353 /* PVLogEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PVLogEntry.swift; sourceTree = "<group>"; };
+		3DC7D5631EC245FC840C4EC1 /* PVLogging.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PVLogging.h; sourceTree = "<group>"; };
+		52B55FD86F6912C4D77D5897 /* LogFileParsing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogFileParsing.swift; sourceTree = "<group>"; };
+		5F887CF7B8A83EABAB4E5A8C /* PVLogFunctionsExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PVLogFunctionsExtension.swift; sourceTree = "<group>"; };
+		6135A2FDB371132EA7DD044D /* PVLogChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PVLogChannel.swift; sourceTree = "<group>"; };
+		6330EBEF19D08525C71E1F43 /* PVSignpost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PVSignpost.swift; sourceTree = "<group>"; };
+		68A7F81DAC3EE903C563DB16 /* PVLogLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PVLogLevel.swift; sourceTree = "<group>"; };
+		76AFEFB901FC1D112B957606 /* PVLogging.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = PVLogging.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		869BF7C489691832FA7CF1B1 /* LockedState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockedState.swift; sourceTree = "<group>"; };
+		93A433E22D5A3A1FBC933FCA /* PVLogFunctions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PVLogFunctions.swift; sourceTree = "<group>"; };
+		A8CAC9B062F536BB9F02B4FE /* PVLoggingEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PVLoggingEntity.swift; sourceTree = "<group>"; };
+		AD3CEFD3CF76F2B93BECC82A /* LogExportOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogExportOptions.swift; sourceTree = "<group>"; };
+		CB741CB97BBAB9B43A7133C4 /* LICENSE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = LICENSE.md; sourceTree = "<group>"; };
+		CC73261F25730875B1AB27DF /* LogExportHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogExportHeader.swift; sourceTree = "<group>"; };
+		CFA9CC7073A73CC836D8A4E5 /* PVLogPublisher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PVLogPublisher.swift; sourceTree = "<group>"; };
+		D1A52ED11F579DE48B614653 /* PVLogging.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PVLogging.swift; sourceTree = "<group>"; };
+		EA30EEA9D549472CFF7FF8C9 /* PVLoggingEventProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PVLoggingEventProtocol.swift; sourceTree = "<group>"; };
+		EB35A8105A27B372A4A003E8 /* PVLaunchProfiler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PVLaunchProfiler.swift; sourceTree = "<group>"; };
+		F19963A1A451D5415306B9D6 /* PVLoggingObjC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PVLoggingObjC.m; sourceTree = "<group>"; };
+		F24E0CF81E305E0FC5310A07 /* IncomingLogFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IncomingLogFile.swift; sourceTree = "<group>"; };
+		F55163DF7333475F248D30F6 /* LevelString.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelString.swift; sourceTree = "<group>"; };
+		FD17B730668AAC2F5860D5CA /* PVLogFileManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PVLogFileManager.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		01AF73FE2DFE3264CBB60A6E = {
+			isa = PBXGroup;
+			children = (
+				04E10966122DE891FBE25D33 /* PVLogging */,
+				EFB57160BFC50151C4D717EC /* PVLogging */,
+				321E2CAE9A74A33F99824071 /* PVLogging */,
+				38BF4F59C58242E027AD7EB0 /* PVLoggingObjC */,
+				AFB5D71BB5B8EAF0D0D393D7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		04E10966122DE891FBE25D33 /* PVLogging */ = {
+			isa = PBXGroup;
+			children = (
+				CB741CB97BBAB9B43A7133C4 /* LICENSE.md */,
+			);
+			name = PVLogging;
+			path = ..;
+			sourceTree = "<group>";
+		};
+		2ABEE22C3FB511F10D36FB0E /* Protocols */ = {
+			isa = PBXGroup;
+			children = (
+				A8CAC9B062F536BB9F02B4FE /* PVLoggingEntity.swift */,
+				EA30EEA9D549472CFF7FF8C9 /* PVLoggingEventProtocol.swift */,
+			);
+			path = Protocols;
+			sourceTree = "<group>";
+		};
+		321E2CAE9A74A33F99824071 /* PVLogging */ = {
+			isa = PBXGroup;
+			children = (
+				3DC7D5631EC245FC840C4EC1 /* PVLogging.h */,
+			);
+			name = PVLogging;
+			path = ../Sources/PVLoggingObjC/include/PVLogging;
+			sourceTree = "<group>";
+		};
+		38BF4F59C58242E027AD7EB0 /* PVLoggingObjC */ = {
+			isa = PBXGroup;
+			children = (
+				0062DFA541DED5BDF115030F /* PVLoggingObjC.h */,
+				F19963A1A451D5415306B9D6 /* PVLoggingObjC.m */,
+			);
+			name = PVLoggingObjC;
+			path = ../Sources/PVLoggingObjC;
+			sourceTree = "<group>";
+		};
+		78839456F695ACD5BBFDB832 /* LogExport */ = {
+			isa = PBXGroup;
+			children = (
+				CC73261F25730875B1AB27DF /* LogExportHeader.swift */,
+				AD3CEFD3CF76F2B93BECC82A /* LogExportOptions.swift */,
+				0BFCC11C91EF7FDAD8544F05 /* LogExportService.swift */,
+				11DDC9641004645698A08EED /* LogExportSources.swift */,
+			);
+			path = LogExport;
+			sourceTree = "<group>";
+		};
+		AFB5D71BB5B8EAF0D0D393D7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				76AFEFB901FC1D112B957606 /* PVLogging.framework */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		EFB57160BFC50151C4D717EC /* PVLogging */ = {
+			isa = PBXGroup;
+			children = (
+				F24E0CF81E305E0FC5310A07 /* IncomingLogFile.swift */,
+				869BF7C489691832FA7CF1B1 /* LockedState.swift */,
+				52B55FD86F6912C4D77D5897 /* LogFileParsing.swift */,
+				03A4143AD9CCB205759615A0 /* PrivacyInfo.xcprivacy */,
+				EB35A8105A27B372A4A003E8 /* PVLaunchProfiler.swift */,
+				6135A2FDB371132EA7DD044D /* PVLogChannel.swift */,
+				239169F070E5783B1A253353 /* PVLogEntry.swift */,
+				FD17B730668AAC2F5860D5CA /* PVLogFileManager.swift */,
+				93A433E22D5A3A1FBC933FCA /* PVLogFunctions.swift */,
+				5F887CF7B8A83EABAB4E5A8C /* PVLogFunctionsExtension.swift */,
+				D1A52ED11F579DE48B614653 /* PVLogging.swift */,
+				CFA9CC7073A73CC836D8A4E5 /* PVLogPublisher.swift */,
+				6330EBEF19D08525C71E1F43 /* PVSignpost.swift */,
+				02E0D081CAC6F2798A08BE0D /* PVUnifiedLog.swift */,
+				78839456F695ACD5BBFDB832 /* LogExport */,
+				F46B490D5C5689EFC132EF06 /* Models */,
+				2ABEE22C3FB511F10D36FB0E /* Protocols */,
+			);
+			name = PVLogging;
+			path = ../Sources/PVLogging;
+			sourceTree = "<group>";
+		};
+		F46B490D5C5689EFC132EF06 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F55163DF7333475F248D30F6 /* LevelString.swift */,
+				68A7F81DAC3EE903C563DB16 /* PVLogLevel.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		87DB6738B61BA05DE9FB1BCA /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CB5FE7A7DD39B39C5472588A /* PVLogging.h in Headers */,
+				ADFD30BC69507CD8C0000ABB /* PVLoggingObjC.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
+/* Begin PBXNativeTarget section */
+		6A0D8CFC56F4844DB60CFB93 /* PVLogging */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 98FB1F0B5DE6B44B2CD2D4FD /* Build configuration list for PBXNativeTarget "PVLogging" */;
+			buildPhases = (
+				87DB6738B61BA05DE9FB1BCA /* Headers */,
+				B0D0328244731DD60611B7DA /* Sources */,
+				0B1ABF7DBFAE0EEF5320DC67 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PVLogging;
+			packageProductDependencies = (
+			);
+			productName = PVLogging;
+			productReference = 76AFEFB901FC1D112B957606 /* PVLogging.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E7843A99741AF7978FF25074 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 57A8B73B7097F3136479FF53 /* Build configuration list for PBXProject "LoggingFramework" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 01AF73FE2DFE3264CBB60A6E;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AFB5D71BB5B8EAF0D0D393D7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6A0D8CFC56F4844DB60CFB93 /* PVLogging */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0B1ABF7DBFAE0EEF5320DC67 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				35B592D67B16EC1960CF79DA /* LICENSE.md in Resources */,
+				906FD2456B01A182B77E742F /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B0D0328244731DD60611B7DA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E9514BE320321A6A0971CFF6 /* IncomingLogFile.swift in Sources */,
+				C8FC56D10F7FF3B12F0D61B9 /* LevelString.swift in Sources */,
+				093007DAF385858F73ED2DFC /* LockedState.swift in Sources */,
+				03447009451BF37B106FF6E3 /* LogExportHeader.swift in Sources */,
+				88B231080832EF9983BEFF5F /* LogExportOptions.swift in Sources */,
+				402908F0576C3B5A148EF447 /* LogExportService.swift in Sources */,
+				F8D27D4C2B510C9901F6B109 /* LogExportSources.swift in Sources */,
+				F93B8294EA3C05A737B4388A /* LogFileParsing.swift in Sources */,
+				991582EA5A17A7872C76EBA7 /* PVLaunchProfiler.swift in Sources */,
+				8C1BD3E7C1AD7836BA515D95 /* PVLogChannel.swift in Sources */,
+				9DBB4DC4D5D542DEDD94FB46 /* PVLogEntry.swift in Sources */,
+				5EB18620491D3E0EEAD62835 /* PVLogFileManager.swift in Sources */,
+				F6E172F82180764951AF93CF /* PVLogFunctions.swift in Sources */,
+				6C3775E22DB088FBED40C423 /* PVLogFunctionsExtension.swift in Sources */,
+				7A31CD3158ED7DB3FFEB7959 /* PVLogLevel.swift in Sources */,
+				FBBF6DB180ADD0F0598AF8B3 /* PVLogPublisher.swift in Sources */,
+				A40FABE882C67BAEE4044F1A /* PVLogging.swift in Sources */,
+				201E1DB1CC4AFFEE5EAC2BF9 /* PVLoggingEntity.swift in Sources */,
+				6BEF218DBE1D391A8522C2D0 /* PVLoggingEventProtocol.swift in Sources */,
+				E98B8EE4E77E735754761ECA /* PVLoggingObjC.m in Sources */,
+				57AB3FAA84FC15C1DC4A72D2 /* PVSignpost.swift in Sources */,
+				E994B9190F7D9448309DE6BB /* PVUnifiedLog.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		24177164D288D36B5C718B49 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		4202C9EDBA22D2CB19BDD5D2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUILD_LIBRARY_FOR_DISTRIBUTION = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_PREPROCESSOR_DEFINITIONS = "$(inherited) PVLOGGING_FRAMEWORK_BUILD=1";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				OTHER_SWIFT_FLAGS = "$(inherited) -Xfrontend -assert-config -Xfrontend DisableReplacement";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.provenance-emu.PVLogging";
+				SDKROOT = macosx;
+				SKIP_INSTALL = NO;
+				SUPPORTED_PLATFORMS = "macosx iphoneos iphonesimulator appletvos appletvsimulator watchos watchsimulator xros xrsimulator";
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) PVLOGGING_FRAMEWORK_BUILD";
+				SWIFT_VERSION = 6.0;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+				VERSIONING_SYSTEM = "apple-generic";
+				WATCHOS_DEPLOYMENT_TARGET = 9.0;
+				XROS_DEPLOYMENT_TARGET = 1.0;
+			};
+			name = Debug;
+		};
+		64A62707EAD34E3077B1AF2D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		F9F41914A55DB65B148773DC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUILD_LIBRARY_FOR_DISTRIBUTION = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GCC_PREPROCESSOR_DEFINITIONS = "$(inherited) PVLOGGING_FRAMEWORK_BUILD=1";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				OTHER_SWIFT_FLAGS = "$(inherited) -Xfrontend -assert-config -Xfrontend DisableReplacement";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.provenance-emu.PVLogging";
+				SDKROOT = macosx;
+				SKIP_INSTALL = NO;
+				SUPPORTED_PLATFORMS = "macosx iphoneos iphonesimulator appletvos appletvsimulator watchos watchsimulator xros xrsimulator";
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) PVLOGGING_FRAMEWORK_BUILD";
+				SWIFT_VERSION = 6.0;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+				VERSIONING_SYSTEM = "apple-generic";
+				WATCHOS_DEPLOYMENT_TARGET = 9.0;
+				XROS_DEPLOYMENT_TARGET = 1.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		57A8B73B7097F3136479FF53 /* Build configuration list for PBXProject "LoggingFramework" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				24177164D288D36B5C718B49 /* Debug */,
+				64A62707EAD34E3077B1AF2D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		98FB1F0B5DE6B44B2CD2D4FD /* Build configuration list for PBXNativeTarget "PVLogging" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4202C9EDBA22D2CB19BDD5D2 /* Debug */,
+				F9F41914A55DB65B148773DC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E7843A99741AF7978FF25074 /* Project object */;
+}

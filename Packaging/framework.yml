@@ -1,0 +1,36 @@
+name: LoggingFramework
+options:
+  bundleIdPrefix: org.provenance-emu
+targets:
+  PVLogging:
+    type: framework
+    platform: macOS
+    sources:
+      - path: ../Sources/PVLogging
+      - path: ../Sources/PVLoggingObjC/PVLoggingObjC.m
+      - path: ../Sources/PVLoggingObjC/PVLoggingObjC.h
+        headerVisibility: public
+      - path: ../Sources/PVLoggingObjC/include/PVLogging/PVLogging.h
+        headerVisibility: public
+      - path: ../LICENSE.md
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.provenance-emu.PVLogging
+        SUPPORTED_PLATFORMS: "macosx iphoneos iphonesimulator appletvos appletvsimulator watchos watchsimulator xros xrsimulator"
+        SUPPORTS_MACCATALYST: YES
+        DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER: NO
+        IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        TVOS_DEPLOYMENT_TARGET: "17.0"
+        WATCHOS_DEPLOYMENT_TARGET: "9.0"
+        XROS_DEPLOYMENT_TARGET: "1.0"
+        OTHER_SWIFT_FLAGS: "$(inherited) -Xfrontend -assert-config -Xfrontend DisableReplacement"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) PVLOGGING_FRAMEWORK_BUILD"
+        SWIFT_VERSION: "6.0"
+        BUILD_LIBRARY_FOR_DISTRIBUTION: YES
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: NO
+        CLANG_ENABLE_MODULES: YES
+        GCC_PREPROCESSOR_DEFINITIONS: "$(inherited) PVLOGGING_FRAMEWORK_BUILD=1"
+    scheme: {}

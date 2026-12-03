@@ -1,5 +1,9 @@
 //#import <CocoaLumberjack/DDLog.h>
+#if PVLOGGING_FRAMEWORK_BUILD
+#import <PVLogging/PVLogging-Swift.h>
+#else
 @import PVLogging;
+#endif
 #import <Foundation/Foundation.h>
 #import "PVLoggingObjC.h"
 

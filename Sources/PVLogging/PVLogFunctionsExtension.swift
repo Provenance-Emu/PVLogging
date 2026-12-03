@@ -12,31 +12,31 @@
 
 import Foundation
 
-@inlinable
+@_transparent
 public func VLOG(_ message: @autoclosure () -> String,
                  file: String = #fileID,
                  function: String = #function,
                  line: Int = #line) {
-    #if DEBUG
-    log(message(), level: .verbose, category: .general, file: file, function: function, line: line)
+    #if PVLOGGING_FRAMEWORK_BUILD
+    guard _isDebugAssertConfiguration() else { return }
+    #elseif !DEBUG
+    return
     #endif
+    log(message(), level: .verbose, category: .general, file: file, function: function, line: line)
 }
 
-#if DEBUG
-@inlinable
+@_transparent
 public func DLOG(_ message: @autoclosure () -> String,
                  file: String = #fileID,
                  function: String = #function,
                  line: Int = #line) {
+    #if PVLOGGING_FRAMEWORK_BUILD
+    guard _isDebugAssertConfiguration() else { return }
+    #elseif !DEBUG
+    return
+    #endif
     log(message(), level: .debug, category: .general, file: file, function: function, line: line)
 }
-#else
-@inlinable
-public func DLOG(_ message: @autoclosure () -> String,
-                 file: String = #fileID,
-                 function: String = #function,
-                 line: Int = #line) { }
-#endif
 
 @inlinable
 public func ILOG(_ message: @autoclosure () -> String,
