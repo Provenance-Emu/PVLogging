@@ -251,12 +251,21 @@ public func VLOG(_ message: @autoclosure () -> String, category: PVLogCategory =
 public final class PVLoggingObjC: NSObject {
     @objc
     public static func Vlog(_ message: String, file: String = #fileID, function: String = #function, line: Int = #line) {
-        log(message, level: .verbose, file: file, function: function, line: line)
+        #if DEBUG
+        VLOG(message, file: file, function: function, line: line)
+        #endif
     }
 
     @objc
     public static func Dlog(_ message: String, file: String = #fileID, function: String = #function, line: Int = #line) {
-        log(message, level: .debug, file: file, function: function, line: line)
+        #if DEBUG
+        DLOG(message, file: file, function: function, line: line)
+        #endif
+    }
+
+    @objc(emitEnabledDebugMessage:verbose:file:function:line:)
+    public static func emitEnabledDebugMessage(_ message: String, verbose: Bool, file: String, function: String, line: Int) {
+        log(message, level: verbose ? .verbose : .debug, file: file, function: function, line: line)
     }
 
     @objc

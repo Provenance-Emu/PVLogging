@@ -18,7 +18,7 @@ let objcCount = probeObjCLogging()
 let entries = PVLogPublisher.shared.getRecentLogs()
 #if DEBUG
 precondition(evaluations == 2 && objcCount == 3)
-precondition(entries.map(\.level) == [.debug, .verbose, .info, .debug, .verbose])
+precondition(entries.map(\.level) == [.debug, .verbose, .info, .debug, .verbose, .debug])
 #else
 precondition(evaluations == 0 && objcCount == 1)
 precondition(entries.map(\.level) == [.info])

@@ -116,8 +116,14 @@ ToConsole(entry); \
 extern "C" {
 #endif
 	void PVLog(NSUInteger level, NSUInteger flag, const char* _Nonnull file, const char * _Nonnull function, int line, NSString* _Nonnull format, ...);
+    void PVLogFromClient(BOOL debugEnabled, NSUInteger level, NSUInteger flag, const char * _Nonnull file,
+                         const char * _Nonnull function, int line, NSString * _Nonnull format, ...) NS_FORMAT_FUNCTION(7, 8);
 #ifdef __cplusplus
 }
+#endif
+// The client supplies its configuration even when the framework was built for Release.
+#if defined(DEBUG) && DEBUG
+#define PVLog(level, flag, file, function, line, ...) PVLogFromClient(YES, level, flag, file, function, line, __VA_ARGS__)
 #endif
 // Enable all logging in debug builds
     // for Cocoalumberjack since it uses such good filtering
