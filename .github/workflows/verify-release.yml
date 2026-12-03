@@ -1,0 +1,35 @@
+name: Verify published release
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-consumer:
+    if: github.ref_type == 'tag'
+    runs-on: xcode-27
+    env:
+      PVLOGGING_TEST_VERSION: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify released archives and tagged manifest checksums
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(gh release view "$PVLOGGING_TEST_VERSION" --json isDraft --jq .isDraft)" = false
+          gh release download "$PVLOGGING_TEST_VERSION" -D dist
+          python3 scripts/verify-xcframeworks.py dist
+          xcrun swift package dump-package > "$RUNNER_TEMP/manifest.json"
+          python3 - "$RUNNER_TEMP/manifest.json" <<'PY'
+          import hashlib, json, os, pathlib, sys
+          targets = [t for t in json.load(open(sys.argv[1]))["targets"] if t["type"] == "binary"]
+          assert {t["name"] for t in targets} == {"PVLoggingStatic", "PVLoggingDynamic"}
+          for target in targets:
+              filename = target["name"] + ".xcframework.zip"
+              assert target["url"] == f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/{os.environ['PVLOGGING_TEST_VERSION']}/{filename}"
+              assert hashlib.sha256((pathlib.Path("dist") / filename).read_bytes()).hexdigest() == target["checksum"]
+          PY
+      - name: Resolve the public tag and exercise all five products
+        run: scripts/test-binaries.sh
