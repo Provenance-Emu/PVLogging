@@ -15,3 +15,7 @@ Linux builds the Swift targets from source and uses apple/swift-log. Apple deplo
 ## Verification
 
 Run `swift test` on Linux or `xcrun swift test` on macOS. On a Mac with Xcode and all platform SDKs, `scripts/build-xcframeworks.sh dist` builds both archive variants. Then run `scripts/test-binaries.sh dist` to link and run Swift and Objective-C++ clients of all four products in Debug and Release. Set `PVLOGGING_TEST_VERSION` to run the same checks against a published tag.
+
+## Publishing a release
+
+From the clean main commit whose **Source package** workflow passed, run `scripts/publish-release.sh MAJOR.MINOR.PATCH MAIN_RUN_ID`. An optional third argument supplies a release-notes file. The command validates the hosted archives, publishes a manifest-only tag and verifies the uploaded asset digests. It then starts **Verify published release** on the tag. That job resolves the public SwiftPM dependency and runs the Debug, Release and downstream-framework clients. To repeat that check, dispatch `verify-release.yml` with the version tag as its ref.
