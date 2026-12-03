@@ -2,6 +2,7 @@ import Darwin
 import Foundation
 import Logging
 import ObjCProbe
+import OSLog
 import PVLogging
 
 let backend = Logging.Logger(label: "PVLoggingConsumer")
@@ -12,6 +13,9 @@ var evaluations = 0
     return "swift-message"
 }
 PVLogPublisher.shared.clearLogs()
+let native: os.Logger = PVUnifiedLog.logger(subsystem: "org.provenance.pvlogging.tests", category: "WebDAV")
+native.info("private location: \(String("fixture-location"), privacy: .private)")
+precondition(PVLogPublisher.shared.getRecentLogs().isEmpty)
 PVLogPublisher.shared.setMinLevel(.verbose, forCategory: "general")
 DLOG(message())
 VLOG(message(), category: .general)
