@@ -5,7 +5,7 @@
 //
 import Foundation
 
-nonisolated(unsafe) internal var __PVLogEntryIndexCounter:UInt = 0
+private let nextLogEntryIndex = LockedState<UInt>(0)
 // Time of initialization.
 // Used to calculate offsets
 internal let __PVLoggingStartupTime: Date = Date()
@@ -26,11 +26,11 @@ public final class PVLogEntry: NSObject {
 
     override init () {
         self.time = Date()
-        self.entryIndex = __PVLogEntryIndexCounter
-        self.offset = __PVLoggingStartupTime.timeIntervalSinceNow * -1
-        Task { @MainActor in
-            __PVLogEntryIndexCounter += 1
+        self.entryIndex = nextLogEntryIndex.withLock { next in
+            defer { next &+= 1 }
+            return next
         }
+        self.offset = __PVLoggingStartupTime.timeIntervalSinceNow * -1
     }
     
     #if canImport(ObjectiveC)

@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import Logging
 
 #if canImport(OSLog)
 import OSLog
@@ -14,7 +13,7 @@ import OSLog
 /// On Apple platforms, PVLogCategory is os.Logger
 public typealias PVLogCategory = os.Logger
 
-extension os.Logger: @retroactive Sendable {
+extension os.Logger {
     /// Stable subsystem identifier for all Provenance modules.
     /// Using a static string rather than Bundle.main.bundleIdentifier ensures
     /// correctness in unit tests and extension targets where the bundle ID may differ.
@@ -63,6 +62,7 @@ extension os.Logger: @retroactive Sendable {
 }
 
 #else
+import Logging
 
 /// Cross-platform logging category backed by swift-log
 public struct PVLogCategory: Sendable {
@@ -133,7 +133,6 @@ public var currentDatTimeStamp: String {
 
 /// Central log function. Writes to OSLog and routes to PVLogPublisher.
 /// All convenience macros (DLOG/ILOG/etc.) funnel through here to avoid double-logging.
-@inlinable
 public func log(_ message: @autoclosure () -> String,
                 level: LogLevel = .debug,
                 category: PVLogCategory = .general,
@@ -168,7 +167,6 @@ public func log(_ message: @autoclosure () -> String,
     case .verbose:
         emoji = "🔬"
     }
-    let logMessage = "\(emoji) \(fileName):\(line) - \(function): \(msg)"
 
     #if canImport(OSLog)
     switch level {
@@ -195,7 +193,7 @@ public func log(_ message: @autoclosure () -> String,
     case .error:
         swiftLogLevel = .error
     }
-    category.logger.log(level: swiftLogLevel, "\(logMessage)")
+    category.logger.log(level: swiftLogLevel, "\(emoji) \(fileName):\(line) - \(function): \(msg)")
     #endif
 
     // Route to PVLogPublisher for in-app log viewer (no OSLog re-emission)
@@ -211,11 +209,14 @@ public func log(_ message: @autoclosure () -> String,
 
 // MARK: - Convenience Macros
 
-@inlinable
+@_transparent
 public func DLOG(_ message: @autoclosure () -> String, category: PVLogCategory = .general, file: String = #fileID, function: String = #function, line: Int = #line) {
-    #if DEBUG
-    log(message(), level: .debug, category: category, file: file, function: function, line: line)
+    #if PVLOGGING_FRAMEWORK_BUILD
+    guard _isDebugAssertConfiguration() else { return }
+    #elseif !DEBUG
+    return
     #endif
+    log(message(), level: .debug, category: category, file: file, function: function, line: line)
 }
 
 @inlinable
@@ -233,11 +234,14 @@ public func WLOG(_ message: @autoclosure () -> String, category: PVLogCategory =
     log(message(), level: .warning, category: category, file: file, function: function, line: line)
 }
 
-@inlinable
+@_transparent
 public func VLOG(_ message: @autoclosure () -> String, category: PVLogCategory = .general, file: String = #fileID, function: String = #function, line: Int = #line) {
-    #if DEBUG
-    log(message(), level: .verbose, category: category, file: file, function: function, line: line)
+    #if PVLOGGING_FRAMEWORK_BUILD
+    guard _isDebugAssertConfiguration() else { return }
+    #elseif !DEBUG
+    return
     #endif
+    log(message(), level: .verbose, category: category, file: file, function: function, line: line)
 }
 
 // MARK: - ObjC Bridge
@@ -247,12 +251,21 @@ public func VLOG(_ message: @autoclosure () -> String, category: PVLogCategory =
 public final class PVLoggingObjC: NSObject {
     @objc
     public static func Vlog(_ message: String, file: String = #fileID, function: String = #function, line: Int = #line) {
+        #if DEBUG
         VLOG(message, file: file, function: function, line: line)
+        #endif
     }
 
     @objc
     public static func Dlog(_ message: String, file: String = #fileID, function: String = #function, line: Int = #line) {
+        #if DEBUG
         DLOG(message, file: file, function: function, line: line)
+        #endif
+    }
+
+    @objc(emitEnabledDebugMessage:verbose:file:function:line:)
+    public static func emitEnabledDebugMessage(_ message: String, verbose: Bool, file: String, function: String, line: Int) {
+        log(message, level: verbose ? .verbose : .debug, file: file, function: function, line: line)
     }
 
     @objc

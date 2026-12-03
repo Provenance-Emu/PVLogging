@@ -27,8 +27,14 @@ public final class PVLogging: NSObject {
     public var entity: PVLoggingEntity?
     public let startupTime: Date = Date()
 
-    public private(set) var history = [PVLogEntry]()
-    private var listeners = Array<any PVLoggingEventProtocol>()
+    private struct HistoryState {
+        var entries: [PVLogEntry] = []
+        var listeners: [any PVLoggingEventProtocol] = []
+    }
+
+    private let historyState = LockedState(HistoryState())
+
+    public var history: [PVLogEntry] { historyState.withLock { $0.entries } }
 
     // MARK: - Static
     public static var systemVersionAsInteger: Int {
@@ -70,9 +76,6 @@ public final class PVLogging: NSObject {
     }
 
     public func add(_ event: AnyObject) {
-        if history.count >= LOGGING_STACK_SIZE {
-            history.removeLast()
-        }
         let entry: PVLogEntry
         if let event = event as? PVLogEntry {
             entry = event
@@ -83,16 +86,13 @@ public final class PVLogging: NSObject {
                 entry = PVLogEntry(message: "\(event)")
             }
         }
-//        history.insert(entry, at: 0)
-        log(entry)
-        PVLogging.shared.notifyListeners()
+        let listeners = historyState.withLock { state in
+            if state.entries.count == LOGGING_STACK_SIZE { state.entries.removeLast() }
+            state.entries.insert(entry, at: 0)
+            return state.listeners
+        }
+        listeners.forEach { $0.updateHistory(sender: self) }
     }
-
-    fileprivate func log(_ entry: PVLogEntry) {
-        // TODO: Add array of "loggers" for os_log, nslogger
-        // and iterate through them
-    }
-
 
     /**
      *  Array of info for the log files such as zie and modification date
@@ -106,27 +106,20 @@ public final class PVLogging: NSObject {
     // MARK: - Listeners
     #if canImport(ObjectiveC)
     @objc(registerListener:)
-    public func register(listener: any PVLoggingEventProtocol) {
-        listeners.insert(listener, at: 0)
-    }
-
-    @objc(removeListener:)
-    public func remove(listener: any PVLoggingEventProtocol) {
-        //        listeners.removeAll(where: {$0 == listener})
-    }
-    #else
-    public func register(listener: any PVLoggingEventProtocol) {
-        listeners.insert(listener, at: 0)
-    }
-
-    public func remove(listener: any PVLoggingEventProtocol) {
-    }
     #endif
+    public func register(listener: any PVLoggingEventProtocol) {
+        historyState.withLock { $0.listeners.insert(listener, at: 0) }
+    }
 
-    /**
-     *  Notify listerners of log updates
-     */
+    #if canImport(ObjectiveC)
+    @objc(removeListener:)
+    #endif
+    public func remove(listener: any PVLoggingEventProtocol) {
+        historyState.withLock { $0.listeners.removeAll { $0 === listener } }
+    }
+
     public func notifyListeners() {
+        let listeners = historyState.withLock { $0.listeners }
         listeners.forEach { $0.updateHistory(sender: self) }
     }
 
