@@ -1,5 +1,11 @@
 name: Source package
-on: [push, pull_request]
+on:
+  pull_request:
+  push:
+    branches: [main]
+concurrency:
+  group: source-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -21,6 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: scripts/build-xcframeworks.sh dist
+      - run: scripts/test-binaries.sh dist
       - uses: actions/upload-artifact@v4
         with:
           name: xcframeworks
