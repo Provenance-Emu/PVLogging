@@ -18,4 +18,6 @@ Run `swift test` on Linux or `xcrun swift test` on macOS. On a Mac with Xcode an
 
 ## Publishing a release
 
+Every merge to `main` releases the next patch version: the **Release** workflow runs the command below five minutes after the merge's **Source package** run passes. A second merge in that time takes over, and a merge that changes only CI, docs or tests releases nothing. For a minor or major version, run **Release** by hand with the version and the passing run's ID, or run the command yourself.
+
 From the clean main commit whose **Source package** workflow passed, run `scripts/publish-release.sh MAJOR.MINOR.PATCH MAIN_RUN_ID`. An optional third argument supplies a release-notes file. The command validates the hosted archives, publishes a manifest-only tag and verifies the uploaded asset digests. It then starts **Verify published release** on the tag. That job resolves the public SwiftPM dependency and runs the Debug, Release and downstream-framework clients. To repeat that check, dispatch `verify-release.yml` with the version tag as its ref.

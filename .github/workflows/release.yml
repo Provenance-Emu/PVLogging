@@ -1,0 +1,127 @@
+name: Release
+
+# Publishes the archives a Source package run on main built and verified, by running
+# scripts/publish-release.sh the way it is run by hand.
+#
+# Every merge to main releases the next patch version, five minutes after its Source
+# package run passes; a newer merge takes over one that is still waiting. Merges that
+# ship nothing (CI, docs, tests) do not release. Run it by hand, with the version and
+# that Source package run, for a minor or major version.
+on:
+  workflow_run:
+    workflows: [Source package]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release (major.minor.patch)
+        required: true
+        type: string
+      run_id:
+        description: ID of the passing Source package run on the current main commit
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+  SOURCE_RUN: ${{ github.event.workflow_run.id || inputs.run_id }}
+
+jobs:
+  # Runs finish out of order. Only the newest commit on main may take over the
+  # waiting release, so an older run that finishes late cannot cancel a newer one.
+  newest:
+    if: >-
+      ${{ github.event_name == 'workflow_dispatch'
+          || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success') }}
+    runs-on: ubuntu-latest
+    outputs:
+      release: ${{ steps.newest.outputs.release }}
+    steps:
+      - id: newest
+        run: |
+          tip=$(git ls-remote "https://github.com/$GITHUB_REPOSITORY.git" refs/heads/main | cut -f1)
+          if [[ "$tip" == "$SOURCE_SHA" ]]; then
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "main is at $tip, not $SOURCE_SHA; the newer commit's run releases" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  plan:
+    needs: newest
+    if: ${{ needs.newest.outputs.release == 'true' }}
+    runs-on: ubuntu-latest
+    # A newer merge takes over an automatic release that is still waiting.
+    concurrency:
+      group: ${{ inputs.version == '' && 'release-auto' || format('release-{0}', inputs.version) }}
+      cancel-in-progress: ${{ inputs.version == '' }}
+    outputs:
+      release: ${{ steps.plan.outputs.release }}
+    steps:
+      - name: Wait for further merges
+        if: ${{ inputs.version == '' }}
+        run: sleep 300
+      - uses: actions/checkout@v4
+        if: ${{ inputs.version == '' }}
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: package
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        if: ${{ inputs.version == '' }}
+        with:
+          repository: Provenance-Emu/.github
+          ref: 71d85c264158c5b021c4ef09ab14fccbdab9ae75
+          path: tools
+          persist-credentials: false
+      - id: plan
+        env:
+          REQUESTED: ${{ inputs.version }}
+        run: |
+          if [[ -n "$REQUESTED" ]]; then
+            echo "release=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          tools/scripts/auto-release.sh plan package HEAD | tee -a "$GITHUB_OUTPUT"
+          sed -n 's/^reason=/Automatic release: /p' "$GITHUB_OUTPUT" >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    needs: plan
+    if: ${{ needs.plan.outputs.release == 'true' }}
+    runs-on: xcode-27
+    # One at a time, and never cancelled once it has started.
+    concurrency:
+      group: release-publish
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REQUESTED: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/checkout@v4
+        with:
+          repository: Provenance-Emu/.github
+          ref: 71d85c264158c5b021c4ef09ab14fccbdab9ae75
+          path: .release-tools
+          persist-credentials: false
+      - name: Publish the verified archives
+        run: |
+          set -euo pipefail
+          version="${REQUESTED:-$(.release-tools/scripts/auto-release.sh next-version "$PWD")}"
+          rm -rf .release-tools
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          scripts/publish-release.sh "$version" "$SOURCE_RUN"
+          echo "Released \`$version\`" >> "$GITHUB_STEP_SUMMARY"
