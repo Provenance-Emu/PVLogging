@@ -695,3 +695,20 @@ struct PVLogFileManagerTests {
         #expect(!mgr.isActiveSessionFile(active.deletingLastPathComponent().appendingPathComponent("other.log")))
     }
 }
+
+@Test("Recent logs wrap repeatedly, preserve snapshots and reset their cursor")
+func recentLogWraparound() {
+    var buffer = RecentLogBuffer(capacity: 2000)
+    func entry(_ i: Int) -> LogEntry {
+        LogEntry(message: String(i), level: .info, category: "test",
+                 timestamp: Date(), file: #file, function: #function, line: #line)
+    }
+    for i in 0..<6001 { buffer.append(entry(i)) }
+    let snapshot = buffer.snapshot
+    #expect(snapshot.map(\.message) == (4001..<6001).map { String($0) })
+    buffer.clear()
+    #expect(buffer.snapshot.isEmpty)
+    buffer.append(entry(7))
+    #expect(buffer.snapshot.map(\.message) == ["7"])
+    #expect(snapshot.count == 2000)
+}

@@ -27,11 +27,7 @@ public final class PVLogPublisher: Sendable {
 
     // MARK: - Private Storage
 
-    /// In-memory ring buffer of recent log entries.
-    private let recentLogs = LockedState([LogEntry]())
-
-    /// Maximum number of entries kept in memory.
-    private let maxLogCount = 2000
+    private let recentLogs = LockedState(RecentLogBuffer(capacity: 2000))
 
     // MARK: - Per-Category Level Filtering
 
@@ -207,13 +203,7 @@ public final class PVLogPublisher: Sendable {
             continuation.yield(entry)
         }
 
-        // Append to ring buffer
-        recentLogs.withLock { logs in
-            logs.append(entry)
-            if logs.count > maxLogCount {
-                logs = Array(logs.suffix(maxLogCount))
-            }
-        }
+        recentLogs.withLock { $0.append(entry) }
     }
 
     // MARK: - AsyncStream API
@@ -270,14 +260,14 @@ public final class PVLogPublisher: Sendable {
 
     /// Return recent log entries, optionally filtered by minimum level.
     public func getRecentLogs(minLevel: LogLevel? = nil) -> [LogEntry] {
-        let snapshot = recentLogs.withLock { $0 }
+        let snapshot = recentLogs.withLock { $0.snapshot }
         guard let minLevel else { return snapshot }
         return snapshot.filter { $0.level >= minLevel }
     }
 
     /// Remove all cached log entries.
     public func clearLogs() {
-        recentLogs.withLock { $0.removeAll() }
+        recentLogs.withLock { $0.clear() }
     }
 
     // MARK: - Private Helpers
@@ -449,5 +439,37 @@ public enum LogLevel: Int, Comparable, Sendable {
 
     public static func < (lhs: LogLevel, rhs: LogLevel) -> Bool {
         lhs.rawValue < rhs.rawValue
+    }
+}
+
+/// Caller supplies synchronization. Only snapshots need chronological linearization.
+struct RecentLogBuffer {
+    private let capacity: Int
+    private var entries: [LogEntry] = []
+    private var oldest = 0
+
+    init(capacity: Int) {
+        precondition(capacity > 0)
+        self.capacity = capacity
+        entries.reserveCapacity(capacity)
+    }
+
+    mutating func append(_ entry: LogEntry) {
+        if entries.count < capacity {
+            entries.append(entry)
+        } else {
+            entries[oldest] = entry
+            oldest = (oldest + 1) % capacity
+        }
+    }
+
+    var snapshot: [LogEntry] {
+        guard oldest != 0 else { return entries }
+        return Array(entries[oldest...] + entries[..<oldest])
+    }
+
+    mutating func clear() {
+        entries.removeAll(keepingCapacity: true)
+        oldest = 0
     }
 }
